@@ -1,0 +1,53 @@
+<div class="pyide-studio-wrapper wrapper-comp-settings is-active editor-with-buttons" id="settings-tab">
+    <form class="studio-xblock-form tab-container">
+        <h3 class="pyide-studio-heading">Python IDE Settings</h3>
+
+        <div class="field">
+            <label for="pyide-display-name">Display Name</label>
+            <input type="text" id="pyide-display-name" name="display_name" value="{{ display_name }}" />
+            <p class="help">The name students see in the course outline.</p>
+        </div>
+
+        <div class="field">
+            <label for="pyide-instructions">Instructions (HTML)</label>
+            <textarea id="pyide-instructions" name="instructions">{{ instructions }}</textarea>
+            <p class="help">
+                Instructions displayed above the IDE. Supports HTML formatting via the TinyMCE editor above.
+            </p>
+        </div>
+
+        <div class="field">
+            <label for="pyide-starter-code">Starter Code (main.py)</label>
+            <textarea id="pyide-starter-code" name="starter_code">{{ starter_code }}</textarea>
+            <p class="help">Default Python code pre-filled in main.py for the student.</p>
+        </div>
+
+        <div class="field">
+            <label for="pyide-starter-files">Starter Files (JSON)</label>
+            <textarea id="pyide-starter-files" name="starter_files">{{ starter_files_json }}</textarea>
+            <p class="help">
+                Additional starter files as a JSON object. Keys are file paths (e.g. <code>"utils/helpers.py"</code>),
+                values are file contents. Folders are created automatically.
+                <br>
+                Example: <code>{"data.txt": "hello world", "lib/helpers.py": "def greet():\n    return 'hi'"}</code>
+            </p>
+        </div>
+
+        <div class="field">
+            <label for="pyide-max-exec-time">Max Execution Time (seconds)</label>
+            <input type="number" id="pyide-max-exec-time" name="max_exec_time" value="{{ max_exec_time }}" min="5" max="120" />
+            <p class="help">Maximum number of seconds a student's code can run before being stopped.</p>
+        </div>
+    </form>
+
+    <div class="xblock-actions">
+        <ul>
+            <li class="action-item">
+                <a href="#" class="button action-primary save-button">Save</a>
+            </li>
+            <li class="action-item">
+                <a href="#" class="button cancel-button">Cancel</a>
+            </li>
+        </ul>
+    </div>
+</div>

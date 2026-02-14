@@ -1,0 +1,193 @@
+<div class="pyide-xblock-wrapper"
+     data-max-exec-time="{{ max_exec_time }}"
+     data-starter-code="{{ starter_code|escapejs }}">
+
+    <!-- Filesystem data stored in script tags to avoid attribute escaping issues -->
+    <script class="pyide-initial-files-data" type="application/json">{{ initial_files_json }}</script>
+    <script class="pyide-starter-files-data" type="application/json">{{ starter_files_json }}</script>
+
+    <!-- Instructions Section -->
+    <div class="pyide-instructions">
+        {{ instructions|safe }}
+    </div>
+
+    <!-- Main IDE Container: Three-column layout -->
+    <div class="pyide-container">
+
+        <!-- File Tree Panel (left sidebar) -->
+        <div class="pyide-filetree-panel">
+            <div class="pyide-panel-header">
+                <span class="pyide-panel-title">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    Files
+                </span>
+                <div class="pyide-filetree-actions">
+                    <button class="pyide-btn pyide-btn-icon pyide-new-file-btn" title="New File">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="12" y1="18" x2="12" y2="12"></line>
+                            <line x1="9" y1="15" x2="15" y2="15"></line>
+                        </svg>
+                    </button>
+                    <button class="pyide-btn pyide-btn-icon pyide-new-folder-btn" title="New Folder">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                            <line x1="12" y1="11" x2="12" y2="17"></line>
+                            <line x1="9" y1="14" x2="15" y2="14"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="pyide-filetree-body">
+                <ul class="pyide-filetree-root">
+                    <!-- Populated dynamically by JS -->
+                </ul>
+            </div>
+        </div>
+
+        <!-- Resize Handle (filetree <-> editor) -->
+        <div class="pyide-resize-handle pyide-resize-handle-left" title="Drag to resize">
+            <div class="pyide-resize-dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <!-- Center Panel: Editor with Tabs -->
+        <div class="pyide-editor-panel">
+            <div class="pyide-panel-header pyide-tabs-header">
+                <div class="pyide-tabs-container">
+                    <!-- Tabs populated dynamically by JS -->
+                </div>
+                <div class="pyide-editor-actions">
+                    <button class="pyide-btn pyide-btn-secondary pyide-reset-btn" title="Reset to starter code">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+            <div class="pyide-editor-body">
+                <textarea class="pyide-code-editor">{{ current_code }}</textarea>
+            </div>
+            <!-- No-file-open placeholder -->
+            <div class="pyide-editor-empty" style="display: none;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <p>Select a file from the tree to edit</p>
+            </div>
+        </div>
+
+        <!-- Resize Handle (editor <-> console) -->
+        <div class="pyide-resize-handle pyide-resize-handle-right" title="Drag to resize">
+            <div class="pyide-resize-dots"><span></span><span></span><span></span></div>
+        </div>
+
+        <!-- Right Panel: Console Output -->
+        <div class="pyide-console-panel">
+            <div class="pyide-panel-header">
+                <span class="pyide-panel-title">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="4 17 10 11 4 5"></polyline>
+                        <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                    Console
+                </span>
+                <button class="pyide-btn pyide-btn-ghost pyide-clear-btn" title="Clear console">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    </svg>
+                    Clear
+                </button>
+            </div>
+            <div class="pyide-console-body">
+                <pre class="pyide-console-output"><span class="pyide-console-welcome">Python 3.x (Pyodide) — Ready
+Type your code in the editor and click Run.
+</span></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Toolbar -->
+    <div class="pyide-toolbar">
+        <div class="pyide-toolbar-left">
+            <button class="pyide-btn pyide-btn-primary pyide-run-btn" title="Run code (Ctrl+Enter)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Run
+            </button>
+            <button class="pyide-btn pyide-btn-danger pyide-stop-btn" disabled title="Stop execution">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                </svg>
+                Stop
+            </button>
+            <span class="pyide-run-file-label" title="File that will be executed">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                <span class="pyide-run-file-name">main.py</span>
+            </span>
+        </div>
+        <div class="pyide-toolbar-right">
+            <span class="pyide-status">
+                <span class="pyide-status-indicator pyide-status-ready"></span>
+                <span class="pyide-status-text">Ready</span>
+            </span>
+            <button class="pyide-btn pyide-btn-secondary pyide-save-btn" title="Save all files">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Save All
+            </button>
+        </div>
+    </div>
+
+    <!-- Pyodide Loading Overlay -->
+    <div class="pyide-loading-overlay" style="display: none;">
+        <div class="pyide-loading-spinner"></div>
+        <span class="pyide-loading-text">Loading Python environment...</span>
+    </div>
+
+    <!-- Context Menu (for file tree right-click) -->
+    <div class="pyide-context-menu" style="display: none;">
+        <ul>
+            <li class="pyide-ctx-rename" data-action="rename">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Rename
+            </li>
+            <li class="pyide-ctx-delete" data-action="delete">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Delete
+            </li>
+            <li class="pyide-ctx-set-entry" data-action="set-entry">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+                Set as Entry Point
+            </li>
+            <li class="pyide-ctx-download" data-action="download">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download
+            </li>
+        </ul>
+    </div>
+</div>

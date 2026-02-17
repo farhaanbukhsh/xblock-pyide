@@ -21,7 +21,18 @@ xblock-pyide/
 ├── setup.py                          # Package setup, entry point: pyide = pyide:PythonIDEBlock
 ├── stubs.py                          # Stub code placeholder
 ├── README.md                         # User-facing documentation
+├── pytest.ini                        # Pytest configuration
+├── .coveragerc                       # Coverage settings (source=pyide, fail_under=80)
 ├── .gitignore
+├── tests/                            # Python unit tests (pytest)
+│   ├── __init__.py
+│   ├── conftest.py                   # Shared fixtures (runtime, block, make_json_request)
+│   ├── test_fields.py                # Field defaults and scope assignments
+│   ├── test_handlers.py              # save_code, save_files, load_files, reset_code handlers
+│   ├── test_studio_submit.py         # studio_submit handler
+│   ├── test_student_view.py          # Filesystem seeding logic and template context
+│   ├── test_studio_view.py           # Studio view template context
+│   └── test_edge_cases.py            # Round-trips, corrupted data, boundary conditions
 └── pyide/                            # Main Python package
     ├── __init__.py                   # Exports PythonIDEBlock
     ├── fields.py                     # XBlock field definitions (PythonIDEFields mixin)
@@ -124,6 +135,81 @@ xblock.v1 = pyide = pyide:PythonIDEBlock
 - All frontend logic lives in two JS files — no framework, no components
 - CSS uses class prefixes `pyide-` to avoid style collisions with the LMS
 - The `stubs.py` file at the root is a placeholder for instructor stub code
+
+## Testing
+
+### Setup
+
+Tests use **pytest** with the XBlock SDK's `TestRuntime`. Install test dependencies:
+
+```bash
+pip install -e ".[test]"
+```
+
+This pulls in `pytest` and `pytest-cov`. The XBlock SDK (`XBlock` package) provides `xblock.test.tools.TestRuntime` and `xblock.field_data.DictFieldData` used by the test fixtures.
+
+### Running Tests
+
+```bash
+# Run all tests
+pytest
+
+# With coverage
+pytest --cov=pyide --cov-report=term-missing
+
+# Single test file
+pytest tests/test_handlers.py
+
+# Single test
+pytest tests/test_handlers.py::TestSaveFiles::test_syncs_student_code_with_main_py -v
+```
+
+### Test Structure
+
+| File | Tests | What it covers |
+|---|---|---|
+| `tests/conftest.py` | — | Shared fixtures: `runtime`, `block`, `make_json_request()` |
+| `tests/test_fields.py` | 14 | Field defaults (7) and scope assignments (7) |
+| `tests/test_handlers.py` | 18 | `save_code` (4), `save_files` (6), `load_files` (3), `reset_code` (5) |
+| `tests/test_studio_submit.py` | 4 | `studio_submit` handler: saves settings, casts types, preserves defaults |
+| `tests/test_student_view.py` | 14 | Filesystem seeding logic: fresh vs returning student, main.py injection, corrupted JSON, template context |
+| `tests/test_studio_view.py` | 7 | Studio view template context and corrupted JSON handling |
+| `tests/test_edge_cases.py` | 12 | Round-trip save→load, reset→load, unicode, large file counts, `None` fields |
+| **Total** | **69** | **94% branch coverage** of `pyide/` package |
+
+### Test Fixtures (`conftest.py`)
+
+- **`runtime`** — `TestRuntime` with `DictFieldData`, stubbed `handler_url`, `local_resource_url`, and `publish`
+- **`block`** — Fresh `PythonIDEBlock` instance constructed via `runtime.construct_xblock_from_class()`
+- **`make_json_request(data)`** — Builds a `webob.Request` POST with JSON body (used to call `@XBlock.json_handler` and `@XBlock.handler` methods directly)
+
+### Testing Patterns
+
+- **Handler tests** call the handler method directly with a `webob.Request`, then parse the JSON response body. No HTTP server needed.
+- **View tests** mock `render_django_template` to capture the template context dict without requiring Django's template engine. This lets us test the seeding logic in isolation.
+- **Field tests** are pure assertions against class-level `PythonIDEBlock.fields` metadata (no block instance needed for scope checks).
+
+### Coverage
+
+Current coverage: **94%** (127 statements, 10 branches). The uncovered 6% is the compatibility `try/except` import shims at the top of `pyide.py` (lines 15–16, 20–21) and `resource_string()` which is unused by the tests.
+
+```
+Name                Stmts   Miss Branch BrPart  Cover
+-------------------------------------------------------
+pyide/__init__.py       1      0      0      0   100%
+pyide/fields.py        10      0      0      0   100%
+pyide/pyide.py        116      8     10      0    94%
+-------------------------------------------------------
+TOTAL                 127      8     10      0    94%
+```
+
+### Adding New Tests
+
+1. Create a new `tests/test_<area>.py` file or add to an existing one
+2. Use the `block` fixture from `conftest.py` for a fresh XBlock instance
+3. For handler tests, use `make_json_request(data)` and call the handler directly
+4. For view tests, mock `block.loader.render_django_template` to capture context
+5. Run `pytest --cov=pyide --cov-report=term-missing` to verify coverage
 
 ## Installing with Tutor (Dev Mode)
 
@@ -233,11 +319,12 @@ tutor dev restart lms cms
 
 | Task | File(s) |
 |---|---|
-| Add/change XBlock fields | `pyide/fields.py` |
-| Modify backend logic / add handlers | `pyide/pyide.py` |
+| Add/change XBlock fields | `pyide/fields.py` + add tests in `tests/test_fields.py` |
+| Modify backend logic / add handlers | `pyide/pyide.py` + add tests in `tests/test_handlers.py` |
 | Change IDE behavior / add features | `pyide/public/js/pyide.js` |
 | Change Studio editor behavior | `pyide/public/js/pyide_edit.js` |
 | Update student view layout | `pyide/templates/html/pyide.html` |
 | Update Studio form layout | `pyide/templates/html/pyide_edit.html` |
 | Change IDE appearance / theme | `pyide/public/css/pyide.css` |
 | Change Studio editor appearance | `pyide/public/css/pyide_edit.css` |
+| Add Python backend tests | `tests/test_*.py` using fixtures from `tests/conftest.py` |

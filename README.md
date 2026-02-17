@@ -84,6 +84,36 @@ pip install -e /path/to/xblock-pyide
 
 Or add to your Open edX requirements.
 
+## Testing
+
+The XBlock includes a comprehensive test suite with **69 tests** and **94% code coverage**.
+
+### Quick Start
+
+```bash
+# Install with test dependencies
+pip install -e ".[test]"
+
+# Run all tests
+pytest
+
+# Run with coverage report
+pytest --cov=pyide --cov-report=term-missing
+```
+
+### Test Structure
+
+| File | Tests | Coverage |
+|---|---|---|
+| `test_fields.py` | 14 | Field defaults and scope assignments |
+| `test_handlers.py` | 18 | `save_code`, `save_files`, `load_files`, `reset_code` |
+| `test_studio_submit.py` | 4 | Studio settings handler |
+| `test_student_view.py` | 14 | Filesystem seeding logic |
+| `test_studio_view.py` | 7 | Studio view rendering |
+| `test_edge_cases.py` | 12 | Round-trips, unicode, corrupted data |
+
+Tests use the XBlock SDK's `TestRuntime` — no Django or LMS required.
+
 ## Studio Configuration
 
 | Field | Description | Default |
@@ -128,6 +158,47 @@ All JavaScript dependencies are loaded from CDNs:
 - [TinyMCE 6.8.2](https://www.tiny.cloud/) — HTML editor (Studio only)
 
 No server-side Python execution or Docker containers needed.
+
+## Development
+
+### Project Structure
+
+```
+xblock-pyide/
+├── pyide/                    # Main Python package
+│   ├── pyide.py              # XBlock class, views, handlers
+│   ├── fields.py             # Field definitions
+│   ├── templates/html/       # Django templates
+│   └── public/               # JS, CSS assets
+├── tests/                    # Pytest test suite
+├── docs/                     # Screenshots, assets
+├── setup.py                  # Package configuration
+├── pytest.ini                # Test configuration
+└── agents.md                 # Detailed guide for AI agents / developers
+```
+
+### Running Tests
+
+```bash
+pip install -e ".[test]"
+pytest --cov=pyide
+```
+
+### Tutor Dev Setup
+
+See [`agents.md`](agents.md) for detailed Tutor mount and install instructions.
+
+Quick reference:
+```bash
+tutor mounts add lms:/path/to/xblock-pyide:/openedx/xblock-pyide
+tutor mounts add cms:/path/to/xblock-pyide:/openedx/xblock-pyide
+tutor dev restart lms cms
+tutor dev exec lms pip install -e /openedx/xblock-pyide
+tutor dev exec cms pip install -e /openedx/xblock-pyide
+tutor dev restart lms cms
+```
+
+Then add `"pyide"` to the Advanced Module List in Studio.
 
 ## License
 

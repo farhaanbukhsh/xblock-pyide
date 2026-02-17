@@ -26,6 +26,12 @@ setup(
     install_requires=[
         'XBlock',
     ],
+    extras_require={
+        'test': [
+            'pytest',
+            'pytest-cov',
+        ],
+    },
     entry_points={
         'xblock.v1': BLOCKS,
     },

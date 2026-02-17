@@ -1,8 +1,10 @@
 # -*- coding: utf-8 -*-
-from xblock.fields import Scope, String, Integer, Dict
+from xblock.fields import Integer, Scope, String
+
 
 # Override '_' so they can be scraped for translations.
-_ = lambda text: text
+def _(text):
+    return text
 
 
 class PythonIDEFields:

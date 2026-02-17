@@ -6,6 +6,8 @@ readme = "README.md"
 requires-python = ">=3.8"
 dependencies = [
     "XBlock",
+    "setuptools<70.0.0",
+    "xblock-utils",
 ]
 
 [project.optional-dependencies]

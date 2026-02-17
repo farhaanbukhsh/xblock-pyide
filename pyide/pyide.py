@@ -1,19 +1,18 @@
 # -*- coding: utf-8 -*-
 import json
 import logging
+
 import pkg_resources
-
 from webob.response import Response
-
 from xblock.core import XBlock
 from xblock.fragment import Fragment
 
 from .fields import PythonIDEFields
 
 try:
-    from xblock.utils.studio_editable import StudioEditableXBlockMixin, StudioContainerXBlockMixin
+    from xblock.utils.studio_editable import StudioContainerXBlockMixin, StudioEditableXBlockMixin
 except ModuleNotFoundError:  # For compatibility with Palm and earlier
-    from xblockutils.studio_editable import StudioEditableXBlockMixin, StudioContainerXBlockMixin
+    from xblockutils.studio_editable import StudioContainerXBlockMixin, StudioEditableXBlockMixin
 
 try:
     from xblock.utils.resources import ResourceLoader

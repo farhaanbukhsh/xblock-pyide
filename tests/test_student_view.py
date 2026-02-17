@@ -10,10 +10,6 @@ These tests verify that logic without rendering the full Fragment
 import json
 from unittest import mock
 
-import pytest
-
-from pyide import PythonIDEBlock
-
 
 class TestStudentViewFileSeeding:
     """

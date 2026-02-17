@@ -4,8 +4,6 @@ Tests for the studio_submit handler.
 """
 import json
 
-import pytest
-
 from tests.conftest import make_json_request
 
 

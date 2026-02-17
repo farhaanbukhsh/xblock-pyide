@@ -4,10 +4,7 @@ Tests for the save_code, save_files, load_files, and reset_code JSON handlers.
 """
 import json
 
-import pytest
-
 from tests.conftest import make_json_request
-
 
 # ── save_code ────────────────────────────────────────────────────
 

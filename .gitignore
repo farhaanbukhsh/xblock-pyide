@@ -8,3 +8,7 @@ build/
 .tox/
 .venv/
 venv/
+.coverage
+coverage.xml
+uv.lock
+.pytest_cache/

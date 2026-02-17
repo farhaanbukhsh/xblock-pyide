@@ -4,8 +4,6 @@ Tests for edge cases and round-trip state consistency.
 """
 import json
 
-import pytest
-
 from tests.conftest import make_json_request
 
 

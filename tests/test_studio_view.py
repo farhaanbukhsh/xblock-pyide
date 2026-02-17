@@ -5,8 +5,6 @@ Tests for the studio_view rendering.
 import json
 from unittest import mock
 
-import pytest
-
 
 class TestStudioView:
     """

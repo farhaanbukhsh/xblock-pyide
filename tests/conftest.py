@@ -3,7 +3,6 @@
 Shared fixtures for xblock-pyide tests.
 """
 import json
-from unittest import mock
 
 import pytest
 from webob import Request

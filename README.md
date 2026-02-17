@@ -2,6 +2,8 @@
 
 A full-featured Python IDE XBlock for Open edX with a **browser-based virtual filesystem**, multi-file editing, and in-browser Python execution.
 
+![Python IDE XBlock — three-panel layout with file tree, code editor, and console](docs/pyide-screenshot.png)
+
 ## Features
 
 ### Core IDE
